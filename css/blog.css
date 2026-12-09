@@ -1,0 +1,5 @@
+/* Page d’attente du blog */
+.blog-wait{min-height:100svh;display:grid;place-items:center;padding:48px 0;background:radial-gradient(ellipse at 50% 25%,var(--glow),transparent 65%)}
+.blog-wait-card{width:min(620px,100%);margin-inline:auto;padding:clamp(26px,6vw,56px);background:var(--surf);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--shadow)}
+.blog-wait-card h1{font-size:clamp(2.25rem,7vw,4rem)}
+.blog-wait-card p{margin:18px 0 28px;color:var(--tx2)}

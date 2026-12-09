@@ -27,10 +27,11 @@ Le site est **100 % statique** : HTML, CSS et JavaScript natif, sans framework, 
 ## Fonctionnalités
 
 - **Sections** : accueil, expérience, projets, compétences (avec langues), formations (frise chronologique), certifications, centres d'intérêt, contact.
-- **Thème clair / sombre** : thème sombre par défaut, bascule en un clic, choix mémorisé dans le navigateur.
-- **Introduction animée** : saisie lettre par lettre du nom, puis apparition mot par mot du texte de présentation.
-- **Visionneuse d'images** pour les certifications et les captures de projets : navigation clavier, balayage tactile, plusieurs images par élément.
-- **Compétences en carrousels** horizontaux (flèches, glisser à la souris, défilement tactile) avec logos locaux.
+- **Thème clair / sombre** : thème clair par défaut, bascule en un clic, choix mémorisé dans le navigateur.
+- **Accueil** : « Bonjour ! » s’écrit puis s’efface à côté du portrait. « Je m’appelle », le nom, le titre et la présentation suivent au rythme de la frappe.
+- **Visionneuse d'images** pour les certifications : navigation clavier, balayage tactile, plusieurs images par élément.
+- **Projets** : grandes cartes avec aperçu, résumé et technologies. Les détails, les captures et les liens s’ouvrent dans une fenêtre. La vidéo YouTube est intégrée à la carte et à la fenêtre. Les captures peuvent être agrandies.
+- **Compétences** : rangées par domaine et défilement horizontal avec flèches, glissement et clavier. Les rangées défilent automatiquement en aller-retour. Le mouvement reprend après 1,5 seconde sans interaction et respecte la préférence de mouvement réduit.
 - **Formulaire de contact** avec validation, anti-spam et repli automatique vers la messagerie.
 - **Responsive** : mise en page adaptée de 320 px à 1440 px, menu burger sur mobile.
 - **Respect de `prefers-reduced-motion`** : toutes les animations sont désactivées si l'utilisateur le demande.
@@ -115,7 +116,7 @@ Chaque section du site correspond à une clé de l'objet `window.PORTFOLIO`.
 
 | Clé | Contenu | Champs principaux |
 | --- | --- | --- |
-| `identite` | Accueil et navigation | `prenom`, `nomFamille`, `marque` (texte en haut à gauche), `lieu`, `debut`, `phrases[]`, `disponibilite`, `cv` |
+| `identite` | Accueil et navigation | `prenom`, `nomFamille`, `marque` (texte en haut à gauche), `lieu`, `titre`, `presentation`, `disponibilite`, `cv` |
 | `langues[]` | Langues parlées | `nom`, `niveau`, `drapeau` (code du fichier dans `assets/flags/`) |
 | `formations[]` | Frise chronologique, du plus récent au plus ancien | `etablissement`, `lieu`, `diplome`, `periode`, `duree`, `logo`, `details[]` |
 | `experience` | Expérience mise en avant | `poste`, `entreprise`, `lieu`, `periode`, `duree`, `logo`, `points[]`, `tags[]`, `liens[]` |

@@ -7,14 +7,9 @@ window.PORTFOLIO = {
     prenom: "Mouhammad",
     marque: "<Mouhammad./>", // Texte affiché en haut à gauche de la navigation.
     nomFamille: "Hassani Hamadi",
-    titre: "Ingénieur Réseaux & Télécommunications", /* non utilisé par le rendu : les métadonnées SEO sont dans index.html */
+    titre: "Ingénieur d’État en télécommunications et réseaux",
     lieu: "Casablanca, Maroc",
-    /* Introduction animée : la 1re phrase s’écrit lettre par lettre ("debut" + prénom + nom), les suivantes mot par mot. */
-    debut: "Je m’appelle",
-    phrases: [
-      "Diplômé cette année en ingénierie des réseaux et télécommunications.",
-      "Attiré par les technologies de l’information, je m’intéresse particulièrement aux réseaux, aux systèmes et à leur automatisation. J’aime découvrir de nouvelles technologies, comprendre leur fonctionnement et élargir mes compétences au-delà de mon domaine initial."
-    ],
+    presentation: "Je travaille sur des projets de réseaux, d’automatisation et de développement. J’aime comprendre comment les systèmes communiquent et créer des outils qui simplifient leur gestion.",
     disponibilite: "Ouvert aux nouvelles opportunités",
     cv: "assets/docs/CV-Mouhammad-Hassani-Hamadi.pdf"
   },
@@ -50,20 +45,20 @@ window.PORTFOLIO = {
 
   /* image: optionnelle. À ajouter avec date/liens si besoin. */
   projets: [
-    { titre: "Conception et déploiement d’un WAN d’entreprise multi-sites évolutif", type: "Projet personnel · entreprise fictive", date: "Oct. – Nov. 2025", image: "assets/img/wan.webp", alt: "Topologie réseau Packet Tracer reliant deux sites via un routeur FAI",
+    { id: "wan-multi-sites", titre: "Conception et déploiement d’un WAN d’entreprise multi-sites évolutif", titreCourt: "WAN d’entreprise multi-sites", apercu: "Deux sites interconnectés en toute sécurité avec des VPN, des VLAN et une architecture réseau conçue pour évoluer.", type: "Projet personnel · entreprise fictive", date: "Oct. – Nov. 2025", image: "assets/img/wan.webp", alt: "Topologie réseau Packet Tracer reliant deux sites via un routeur FAI",
       resume: "Interconnecter deux sites distants de façon sécurisée : tunnels VPN site-à-site et accès distant, flux sensibles isolés par VLAN, filtrage par ACL. Architecture hiérarchique (accès, distribution, cœur) conçue pour évoluer, avec routage OSPF, DHCP, NAT et plan d’adressage IPv4, simulée sous Packet Tracer. Extension WiFi et migration IPv6 en préparation.",
       imagesSupplementaires: [{ image: "assets/img/wan-topologie.webp", alt: "Capture complémentaire de la topologie WAN : couches cœur, distribution et accès" }],
       tags: ["Packet Tracer", "OSPF", "VPN", "VLAN", "ACL", "NAT"], liens: [] },
-    { titre: "SecureChat", type: "Projet académique · Messagerie chiffrée pour LAN", date: "Novembre 2025", image: "assets/img/securechat.webp", alt: "Deux fenêtres de l’application SecureChat et le serveur lancé dans un terminal",
+    { id: "securechat", titre: "SecureChat", apercu: "Une messagerie Java pour réseau local qui chiffre les échanges entre chaque client et le serveur.", type: "Projet académique · Messagerie chiffrée pour LAN", date: "Novembre 2025", image: "assets/img/securechat.webp", alt: "Deux fenêtres de l’application SecureChat et le serveur lancé dans un terminal",
       resume: "Protéger les échanges d’une messagerie en réseau local : chaque client reçoit sa propre clé AES-256, transmise sous chiffrement RSA-2048, et chaque message est chiffré en AES-GCM avec un vecteur unique. Application Java/JavaFX en sockets.",
       tags: ["Java", "JavaFX", "Sockets", "AES-GCM", "RSA"], liens: [{ texte: "Code source", url: "https://github.com/Mouh4x/SecureChat/tree/main/SecureChat" }] },
-    { titre: "Automatisation et gestion centralisée du réseau via contrôleur SDN", type: "Projet personnel", date: "Juil. – Août 2026", image: null,
+    { id: "gestion-sdn", titre: "Automatisation et gestion centralisée du réseau via contrôleur SDN", titreCourt: "Gestion du réseau par SDN", apercu: "Un contrôleur SDN et des API REST pour centraliser la configuration et les politiques du réseau.", type: "Projet personnel", date: "Juil. – Août 2026", image: null,
       resume: "Centraliser le provisioning et les politiques réseau au sein d’une solution SDN, orchestrée par intégration d’API REST.",
       tags: ["SDN", "API REST"], liens: [] },
-    { titre: "Extension du réseau LTE sur les espaces blancs TV (TVWS)", type: "PFA · Projet académique", date: "Juil. – Sept. 2025", image: null,
+    { id: "extension-lte", titre: "Extension du réseau LTE sur les espaces blancs TV (TVWS)", titreCourt: "Extension LTE sur le spectre TV", apercu: "Une étude de l’utilisation des fréquences TV libres pour améliorer la couverture LTE en zone rurale.", type: "PFA · Projet académique", date: "Juil. – Sept. 2025", image: null,
       resume: "Réduire de 3 à 5 points de pourcentage (gain théorique) le taux de blocage d’appels d’un réseau LTE rural, grâce à deux algorithmes d’allocation dynamique des ressources radio entre les deux bandes. Étude de faisabilité d’un déploiement LTE sur le spectre TV inutilisé, pour couvrir les zones rurales à moindre coût.",
-      tags: ["LTE", "TVWS", "Allocation de ressources"], liens: [{ texte: "Présentation de soutenance", url: "https://docs.google.com/presentation/d/1EW1m_5LGtaQkPWWdyLrB7GxjUPWVLbcy/edit?usp=drive_link&rtpof=true&sd=true" }] },
-    { titre: "ReactionOptimizer", type: "Application Streamlit", date: "Novembre 2026", image: null, video: "rpm2RIFfYZI",
+      tags: ["LTE", "TVWS", "Allocation de ressources"], liens: [{ texte: "Présentation de soutenance", preuve: true, url: "https://docs.google.com/presentation/d/1EW1m_5LGtaQkPWWdyLrB7GxjUPWVLbcy/edit?usp=drive_link&rtpof=true&sd=true" }] },
+    { id: "reaction-optimizer", titre: "ReactionOptimizer", apercu: "Une application qui compare sept modèles prédictifs pour orienter les prochains essais d’une réaction chimique.", type: "Application Streamlit", date: "Novembre 2026", image: null, video: "rpm2RIFfYZI",
       resume: "Orienter les prochains essais d’une réaction chimique quand les réactifs sont limités : l’application compare 7 modèles prédictifs par validation croisée, propose des conditions optimales sous contraintes et suggère les expériences les plus instructives. Import Excel/CSV, export Excel.",
       tags: ["Python", "Streamlit", "scikit-learn", "pandas"], liens: [{ texte: "Code source", url: "https://github.com/Mouh4x/ReactionOptimizer" }] }
   ],

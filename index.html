@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mouhammad Hassani Hamadi — Ingénieur Réseaux & Télécommunications</title>
 <meta name="description" content="Portfolio de Mouhammad Hassani Hamadi, ingénieur réseaux et télécommunications : formations, expérience, projets, certifications et compétences.">
-<meta name="theme-color" content="#0d1216">
+<meta name="theme-color" content="#f4f6fb">
 <link rel="canonical" href="https://mouhammad-portfolio.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mouhammad Hassani Hamadi">
@@ -30,14 +30,16 @@
 <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/studio.css">
 </head>
 <body>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#accueil" aria-label="Accueil"><b id="brandName"></b></a>
     <nav id="menu" aria-label="Navigation principale">
-      <a href="#experience">Expérience</a><a href="#projets">Projets</a><a href="#competences">Compétences</a>
-      <a href="#formations">Formations</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+      <a href="#projets">Projets</a><a href="#experience">Expérience</a><a href="#competences">Compétences</a>
+      <a href="#formations">Formations</a><a href="#certifications">Certifications</a>
+      <a href="blog.html">Blog</a><a href="#contact">Contact</a>
     </nav>
     <button class="icon-btn" id="theme" type="button" aria-label="Changer de thème"><i class="ic" data-ui="sun"></i></button>
     <button class="icon-btn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i class="ic" data-ui="menu"></i></button>
@@ -48,34 +50,48 @@
 <section class="hero" id="accueil">
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <a class="avail r0" href="#contact"><span class="dot"></span><span id="dispo"></span></a>
-      <h1 class="name"><span class="sr" id="srname"></span><span class="hello" id="hello" aria-hidden="true"></span><span class="n" id="n1" aria-hidden="true"></span><span class="n" id="n2" aria-hidden="true"></span></h1>
-      <p class="role" id="role"></p>
-      <p class="lead" id="profil"></p>
-      <div class="cta" id="cta">
-        <a class="btn primary" id="cv" href="#" download><i class="ic" data-ui="download"></i>Télécharger le CV</a>
+      <div class="hero-identity">
+        <p class="hero-introduction type-line"><span>Je suis,</span></p>
+        <h1 class="name type-line" id="heroName"><span></span></h1>
+      </div>
+      <p class="role type-line" id="role"><span></span></p>
+      <p class="lead type-line" id="profil"><span></span></p>
+      <ul class="meta hero-meta">
+        <li><i class="ic" data-ui="map-pin" aria-hidden="true"></i><span id="heroLocation"></span></li>
+        <li>
+          <a class="avail hero-availability" href="#contact">
+            <span class="dot" aria-hidden="true"></span><span id="dispo"></span>
+          </a>
+        </li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="#projets">Voir mes projets</a>
         <a class="btn" href="#contact">Me contacter</a>
+        <a class="btn" id="cv" href="#" download><i class="ic" data-ui="download" aria-hidden="true"></i>Télécharger mon CV</a>
       </div>
-      <ul class="meta" id="meta"></ul>
     </div>
-    <div class="portrait" id="portrait">
+    <div class="portrait">
       <div class="blob">
-        <img src="assets/img/portrait-760.webp" srcset="assets/img/portrait-480.webp 480w, assets/img/portrait-760.webp 760w" sizes="(max-width: 860px) 70vw, 420px" width="760" height="950" alt="Portrait de Mouhammad Hassani Hamadi" fetchpriority="high">
+        <img src="assets/img/portrait-760.webp" srcset="assets/img/portrait-480.webp 480w, assets/img/portrait-760.webp 760w" sizes="(max-width: 640px) 70vw, 350px" width="760" height="950" alt="Portrait de Mouhammad Hassani Hamadi" fetchpriority="high">
       </div>
+      <div class="portrait-tools" aria-hidden="true"></div>
     </div>
   </div>
 </section>
-
-<section class="sec alt" id="experience"><div class="wrap">
-  <h2 class="rv">Expérience</h2><div id="exp"></div>
-</div></section>
 
 <section class="sec" id="projets"><div class="wrap">
   <h2 class="rv">Projets</h2><div class="proj" id="proj"></div>
 </div></section>
 
+<section class="sec alt" id="experience"><div class="wrap">
+  <h2 class="rv">Expérience</h2><div id="exp"></div>
+</div></section>
+
 <section class="sec alt" id="competences"><div class="wrap">
-  <h2 class="rv">Compétences</h2><div id="skills"></div>
+  <div class="skills-heading">
+    <h2 class="rv">Compétences</h2>
+  </div>
+  <div id="skills"></div>
   <div class="language-block rv" aria-labelledby="languageTitle"><h3 id="languageTitle">Langues</h3><ul class="langs" id="langs" aria-label="Langues"></ul></div>
 </div></section>
 
@@ -119,7 +135,60 @@
 </div></section>
 </main>
 
-<footer class="foot"><div class="wrap footer-in"><a class="footer-name" href="#accueil" id="footerName"></a><div class="footer-links" id="footerLinks"></div><small>© <span id="year"></span> <span id="copyrightName"></span></small></div></footer>
+<footer class="foot">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="footer-identity" href="#accueil">
+        <span class="footer-mark" aria-hidden="true">MHH</span>
+        <span class="footer-person">
+          <strong id="footerName"></strong>
+          <span id="footerRole"></span>
+        </span>
+      </a>
+      <nav class="footer-nav" aria-label="Navigation de pied de page">
+        <a href="#accueil">Accueil</a>
+        <a href="#projets">Projets</a>
+        <a href="#experience">Expérience</a>
+        <a href="#competences">Compétences</a>
+        <a href="#formations">Formations</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <small>© <span id="year"></span> <span id="copyrightName"></span></small>
+      <div class="footer-actions">
+        <div class="footer-social" id="footerLinks"></div>
+        <a class="footer-back" href="#accueil"><span aria-hidden="true">↑</span> Retour en haut</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="project-dialog" id="projectDialog" aria-labelledby="projectTitle">
+  <div class="project-dialog-bar">
+    <form method="dialog">
+      <button class="icon-btn" type="submit" aria-label="Fermer le projet" autofocus><i class="ic" data-ui="x" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  <article class="project-dialog-content" id="projectModalContent">
+    <header class="project-page-head">
+      <p class="project-meta" id="projectMeta"></p>
+      <h2 id="projectTitle"></h2>
+      <p id="projectSummary"></p>
+      <ul class="chips" id="projectTags" aria-label="Technologies" hidden></ul>
+    </header>
+    <section class="project-page-section" id="projectEvidence" aria-labelledby="evidenceTitle" hidden>
+      <h3 id="evidenceTitle">Captures et démonstration</h3>
+      <div id="projectMedia"></div>
+    </section>
+    <section class="project-page-section project-page-copy" id="projectDetails" aria-labelledby="detailsTitle" hidden>
+      <h3 id="detailsTitle">Présentation</h3>
+      <p id="projectDescription"></p>
+      <ul class="project-page-links" id="projectLinks"></ul>
+    </section>
+  </article>
+</dialog>
 
 <dialog id="lb" class="cert-viewer" aria-labelledby="lbtitle" aria-describedby="lbcaption">
   <div class="lb-toolbar"><h3 id="lbtitle"></h3><button class="icon-btn" id="lbx" type="button" aria-label="Fermer la visionneuse" autofocus><i class="ic" data-ui="x"></i></button></div>
@@ -135,6 +204,7 @@
 <noscript><p class="noscript-msg">Ce portfolio nécessite JavaScript pour afficher son contenu.</p></noscript>
 <script src="js/icons.js"></script>
 <script src="js/data.js"></script>
+<script src="js/projet.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
