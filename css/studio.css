@@ -396,3 +396,5 @@ html:has(.project-dialog[open]) {overflow:hidden}
   .footer-person span {font-size:.86rem}
   .footer-actions {gap:5px 10px}
 }
+
+.intro-en-attente .hero-in {visibility:hidden}

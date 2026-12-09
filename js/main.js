@@ -111,6 +111,7 @@
   }
   showPortraitTools();
   typeIntro();
+  document.documentElement.classList.remove("intro-en-attente");
   $("#langs").innerHTML = D.langues.map(function (l) {
     return '<li><img src="assets/flags/' + l.drapeau + '.svg" alt="" width="30" height="30"><div><b>' + esc(l.nom) + '</b><small>' + esc(l.niveau) + '</small></div></li>';
   }).join("");
@@ -338,7 +339,6 @@
   $("#contactInvitation").textContent = C.invitation;
   $("#footerName").textContent = I.prenom + " " + I.nomFamille;
   $("#footerRole").textContent = I.titre;
-  $("#copyrightName").textContent = "· Tous droits réservés.";
   $("#footerLinks").innerHTML = C.liens.slice().reverse().map(function (l) {
     return '<a class="icon-btn" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
       esc(l.nom) + '">' + ui(l.icone) + '</a>';
