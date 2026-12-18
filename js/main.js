@@ -493,23 +493,23 @@
       form.reportValidity(); return;
     }
     var d = new FormData(form); if (d.get("botcheck")) return;
-    if (!C.web3formsKey) {
-      st.className = "status";
-      st.textContent = "Envoi direct non configuré : votre messagerie va s’ouvrir. Le message n’est pas encore envoyé ; validez son envoi dans votre messagerie.";
-      location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(d.get("subject")) + "&body=" + encodeURIComponent(d.get("message") + "\n\n" + d.get("name") + " (" + d.get("email") + ")");
+    // Netlify injecte ce champ au déploiement si le formulaire est détecté.
+    if (d.get("form-name") !== "contact" || !/^https?:$/.test(location.protocol)) {
+      st.className = "status err";
+      st.textContent = "Envoi indisponible. Votre message est conservé dans le formulaire. Vous pouvez m’écrire à " + C.email + ".";
       return;
     }
-    d.set("access_key", C.web3formsKey);
-    d.set("subject", d.get("subject")); // Le sujet saisi devient l’objet de l’email Web3Forms.
-    d.set("replyto", d.get("email")); d.set("from_name", d.get("name"));
     sending = true; submitButton.disabled = true; form.setAttribute("aria-busy", "true");
     st.className = "status"; st.textContent = "Envoi en cours…";
     var controller = new AbortController(), timer = setTimeout(function () { controller.abort(); }, 20000);
-    fetch("https://api.web3forms.com/submit", { method: "POST", body: d, signal: controller.signal }).then(function (r) {
-      if (!r.ok) throw new Error("Envoi refusé"); return r.json();
-    }).then(function (j) {
-      if (!j.success) throw new Error("Envoi refusé");
-      st.className = "status ok"; st.textContent = "Message envoyé. Merci !"; form.reset();
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(d).toString(),
+      signal: controller.signal
+    }).then(function (r) {
+      if (!r.ok) throw new Error("Envoi refusé");
+      st.className = "status ok"; st.textContent = "Merci ! Votre message a été transmis."; form.reset();
       $$("[aria-invalid]", form).forEach(function (field) { field.removeAttribute("aria-invalid"); });
     }).catch(function () {
       st.className = "status err"; st.textContent = "L’envoi n’a pas pu être confirmé. Vos champs sont conservés. Réessayez ou écrivez-moi directement à " + C.email + ".";

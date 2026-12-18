@@ -28,11 +28,11 @@ Le site est **100 % statique** : HTML, CSS et JavaScript natif, sans framework, 
 
 - **Sections** : accueil, expérience, projets, compétences (avec langues), formations (frise chronologique), certifications, centres d'intérêt, contact.
 - **Thème clair / sombre** : thème clair par défaut, bascule en un clic, choix mémorisé dans le navigateur.
-- **Accueil** : « Bonjour ! » s’écrit puis s’efface à côté du portrait. « Je m’appelle », le nom, le titre et la présentation suivent au rythme de la frappe.
+- **Accueil** : « Bonjour ! » s’écrit puis s’efface à côté du portrait. « Je suis, », le nom, le titre et la présentation suivent au rythme de la frappe.
 - **Visionneuse d'images** pour les certifications : navigation clavier, balayage tactile, plusieurs images par élément.
 - **Projets** : grandes cartes avec aperçu, résumé et technologies. Les détails, les captures et les liens s’ouvrent dans une fenêtre. La vidéo YouTube est intégrée à la carte et à la fenêtre. Les captures peuvent être agrandies.
-- **Compétences** : rangées par domaine et défilement horizontal avec flèches, glissement et clavier. Les rangées défilent automatiquement en aller-retour. Le mouvement reprend après 1,5 seconde sans interaction et respecte la préférence de mouvement réduit.
-- **Formulaire de contact** avec validation, anti-spam et repli automatique vers la messagerie.
+- **Compétences** : rangées par domaine et défilement horizontal avec flèches, glissement et clavier. Les rangées défilent automatiquement en aller-retour. Le mouvement reprend après 4 secondes sans interaction et respecte la préférence de mouvement réduit.
+- **Formulaire de contact** avec validation, anti-spam et affichage du courriel en cas d’échec.
 - **Responsive** : mise en page adaptée de 320 px à 1440 px, menu burger sur mobile.
 - **Respect de `prefers-reduced-motion`** : toutes les animations sont désactivées si l'utilisateur le demande.
 - **Autonome** : polices, icônes, logos, photos et CV sont hébergés avec le site ; aucune requête vers un CDN.
@@ -48,7 +48,7 @@ Le site est **100 % statique** : HTML, CSS et JavaScript natif, sans framework, 
 | Icônes | SVG locaux (Devicon, Simple Icons, Lucide, flag-icons) |
 | Images | WebP pour les photos et captures, PNG/SVG pour les logos |
 | API navigateur | `<dialog>`, `IntersectionObserver`, `localStorage`, `fetch`, `matchMedia` |
-| Service externe | [Web3Forms](https://web3forms.com) (envoi du formulaire uniquement) |
+| Formulaire | Netlify Forms |
 | Hébergement | Netlify (tout hébergeur de fichiers statiques convient), configuration dans `netlify.toml` |
 
 ## Structure du projet
@@ -81,7 +81,7 @@ Aucune installation n'est nécessaire.
 
 **Option 1 : ouverture directe.** Ouvrir `index.html` dans un navigateur.
 
-**Option 2 : serveur local** (recommandé pour tester le site dans des conditions proches de la production, formulaire compris) :
+**Option 2 : serveur local** (recommandé pour tester le site dans des conditions proches de la production, hors envoi de messages) :
 
 ```bash
 cd portfolio
@@ -124,7 +124,7 @@ Chaque section du site correspond à une clé de l'objet `window.PORTFOLIO`.
 | `certifications[]` | Certifications, du plus récent au plus ancien | `titre`, `organisme`, `date`, `validite`, `image`, `alt`, `texte`, `identifiant`, `lien`, `imagesSupplementaires[]` |
 | `competences[]` | Catégories de compétences | `categorie`, `presentation`, `outils[]`, `notions[]` |
 | `interets[]` | Centres d'intérêt | `nom`, `icone`, `utilisateur`, `url` |
-| `contact` | Coordonnées et formulaire | `invitation`, `email`, `telephone`, `adresse`, `web3formsKey`, `liens[]` |
+| `contact` | Coordonnées et formulaire | `invitation`, `email`, `telephone`, `adresse`, `liens[]` |
 
 **Exemple : ajouter un projet**
 
@@ -166,40 +166,30 @@ Options d'affichage d'un outil : `neutre: true` (pictogramme descriptif plutôt 
 - **Couleurs** : toutes définies en variables CSS au début de `css/style.css` (`:root` pour le thème sombre, `[data-theme=light]` pour le thème clair). Changer `--ac` modifie la couleur d'accent du site.
 - **Polices** : fichiers `.woff2` dans `assets/fonts/`, déclarés en `@font-face` dans `css/style.css` (variables `--hd` pour les titres, `--bd` pour le texte) et préchargés dans le `<head>` de `index.html`. Pour changer de police, remplacer ces fichiers et ces trois endroits.
 - **Métadonnées** : dans le `<head>` de `index.html`, adapter `title`, `description`, `canonical`, les balises `og:*` et `twitter:*` (**URL du site et image de partage incluses**), ainsi que les favicons dans `assets/`.
-- **Image de partage** : `assets/img/og-image-v3.jpg` (1200 × 630). Changer son nom à chaque modification force les réseaux sociaux à rafraîchir leur aperçu.
+- **Image de partage** : `assets/img/og-image-v3.jpg` (1200 × 630). Un nouveau nom limite les problèmes de cache.
 
 ## Formulaire de contact
 
-Le formulaire envoie les messages via l'API [Web3Forms](https://web3forms.com), directement depuis le navigateur (pas de serveur à maintenir).
+Le formulaire utilise Netlify Forms. Aucun identifiant de réception ne figure dans le code. Les notifications sont propres au projet Netlify. Les coordonnées affichées dans le portfolio, le CV et les documents restent publics.
 
-**Configuration**
+1. Dans le projet Netlify, ouvrir **Forms** et activer **Enable form detection** si nécessaire.
+2. Déployer le site. Vérifier que **contact** figure dans **Forms**.
+3. Dans **Forms → Submission notifications**, ajouter une notification par e-mail pour **contact**. Confirmer l’adresse de réception si demandé.
+4. Envoyer un essai sur le site déployé. Vérifier séparément sa présence dans **Forms** et l’arrivée du courriel, y compris les indésirables.
 
-1. Créer une clé d'accès sur web3forms.com avec l'adresse de réception souhaitée.
-2. La renseigner dans `contact.web3formsKey` (`js/data.js`).
-3. Dans le compte Web3Forms, restreindre la clé au domaine du site.
-
-**Comportement**
-
-- Les quatre champs (nom, email, sujet, message) sont obligatoires et validés côté client.
-- Un champ piège invisible (`botcheck`) écarte les robots.
-- Un envoi est limité à 20 secondes ; en cas d'échec, la saisie est conservée et un message d'erreur s'affiche.
-- La confirmation n'apparaît qu'après réponse positive du service.
-- **Sans clé** (`web3formsKey: ""`), le formulaire ouvre la messagerie de l'utilisateur via `mailto:` et indique clairement que le message n'est pas encore envoyé.
-
-Une clé Web3Forms est conçue pour être visible côté navigateur ; ce n'est pas un secret, d'où l'importance de la restriction par domaine.
+En local ou si la détection est désactivée, le site conserve le texte et propose l’adresse de contact. La confirmation du site indique l’acceptation du formulaire. La livraison du courriel dépend de la notification.
 
 ## Déploiement
 
-Le site se publie sur n'importe quel hébergement statique en HTTPS. Le dossier à publier est celui qui contient `index.html` : `index.html`, `css/`, `js/` et `assets/` doivent se trouver à la racine publiée.
+Relier le dépôt à Netlify et publier la racine, sans commande de compilation. Vérifier les chemins et le domaine dans les métadonnées de partage si le site change d’adresse. Sur un autre hébergeur, adapter le formulaire.
 
-- **Netlify** : glisser-déposer le dossier, ou relier le dépôt Git. Aucune commande de build ; `netlify.toml` fixe la racine du projet comme répertoire de publication et applique les en-têtes de sécurité.
-- **GitHub Pages / Cloudflare Pages / Vercel** : même principe, sans configuration de build. Le fichier `netlify.toml` est alors ignoré : reporter les en-têtes de sécurité dans la configuration de l'hébergeur.
+Avant un commit, contrôler `git status --short` et `git diff --cached`. Les fichiers locaux ignorés peuvent rester accessibles si on dépose manuellement un dossier entier. Ne jamais placer de secrets dans le répertoire publié. Une copie du site doit personnaliser les coordonnées, liens, photos et documents avant publication.
 
 ## Sécurité
 
 Les en-têtes HTTP définis dans `netlify.toml` renforcent le site :
 
-- **Content-Security-Policy** : seules les ressources du site lui-même sont chargées (scripts, styles, polices, images), et les requêtes réseau sont limitées à `api.web3forms.com` pour le formulaire. Aucun script inline n'est autorisé.
+- La politique de sécurité limite les envois du formulaire au site et autorise les vidéos YouTube intégrées.
 - `X-Content-Type-Options`, `X-Frame-Options` et `Referrer-Policy` : protections standard contre le détournement de type de fichier, l'intégration dans un cadre tiers et la fuite d'URL.
 - **Cache** : un an pour les polices, un jour pour les autres ressources de `assets/`.
 

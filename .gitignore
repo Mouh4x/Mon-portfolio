@@ -22,3 +22,14 @@ desktop.ini
 node_modules/
 .netlify/
 *.log
+
+# Local only
+*.pem
+*.key
+*.p12
+*.pfx
+*.bak
+*.local
+*.sql
+*.patch
+Portfolio-*-apercu.html

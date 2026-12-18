@@ -58,7 +58,7 @@ window.PORTFOLIO = {
 
   /* image: optionnelle. À ajouter avec date/liens si besoin. */
   projets: [
-    {"id": "portfolio", "titre": "Mon portfolio", "type": "Projet personnel", "date": "Décembre 2026", "image": "assets/img/portfolio-accueil.svg", "alt": "Vue de la page d’accueil du portfolio en thème sombre", "apercu": "Un site personnel pour explorer mes réalisations, voir les démonstrations et parcourir mes expériences.", "resume": "J’ai conçu ce portfolio en HTML, CSS et JavaScript pour présenter chaque projet avec ses propres supports. Les visiteurs peuvent agrandir un schéma ou regarder une démonstration sans quitter la page. J’ai séparé les contenus de la mise en page pour pouvoir ajouter une réalisation sans recréer sa carte. Le site est hébergé sur Netlify et le formulaire de contact utilise Web3Forms.", "tags": ["HTML", "CSS", "JavaScript", "Web3Forms", "Netlify"], "liens": [{"texte": "Voir le site en ligne", "url": "https://mouhammad-portfolio.netlify.app/"}]},
+    {"id": "portfolio", "titre": "Mon portfolio", "type": "Projet personnel", "date": "Décembre 2026", "image": "assets/img/portfolio-accueil.svg", "alt": "Vue de la page d’accueil du portfolio en thème sombre", "apercu": "Un site personnel pour explorer mes réalisations, voir les démonstrations et parcourir mes expériences.", "resume": "J’ai conçu ce portfolio en HTML, CSS et JavaScript pour présenter chaque projet avec ses propres supports. Les visiteurs peuvent agrandir un schéma ou regarder une démonstration sans quitter la page. J’ai séparé les contenus de la mise en page pour pouvoir ajouter une réalisation sans recréer sa carte. Le site est hébergé sur Netlify.", "tags": ["HTML", "CSS", "JavaScript", "Netlify"], "liens": [{"texte": "Voir le site en ligne", "url": "https://mouhammad-portfolio.netlify.app/"}]},
     { id: "wan-multi-sites", titre: "Conception et déploiement d’un WAN d’entreprise multi-sites évolutif", titreCourt: "WAN d’entreprise multi-sites", apercu: "Deux sites interconnectés en toute sécurité avec des VPN, des VLAN et une architecture réseau conçue pour évoluer.", type: "Projet personnel · entreprise fictive", date: "Oct. – Nov. 2025", image: "assets/img/wan.webp", alt: "Topologie réseau Packet Tracer reliant deux sites via un routeur FAI",
       resume: "Interconnecter deux sites distants de façon sécurisée : tunnels VPN site-à-site et accès distant, flux sensibles isolés par VLAN, filtrage par ACL. Architecture hiérarchique (accès, distribution, cœur) conçue pour évoluer, avec routage OSPF, DHCP, NAT et plan d’adressage IPv4, simulée sous Packet Tracer. Extension WiFi et migration IPv6 en préparation.",
       imagesSupplementaires: [{ image: "assets/img/wan-topologie.webp", alt: "Capture complémentaire de la topologie WAN : couches cœur, distribution et accès" }],
@@ -356,8 +356,6 @@ window.PORTFOLIO = {
     email: "h.hamadimouhammad@gmail.com",
     telephone: "+212 674 887 425",
     adresse: "Casablanca, Maroc", /* Seule localisation figurant dans le CV : aucune rue inventée. */
-    /* Clé à obtenir pour cet email sur https://web3forms.com. Sans clé, ouverture explicite de la messagerie, sans confirmation d’envoi. */
-    web3formsKey: "f1764677-1c10-44cb-bac6-198e9380ef8b",
     liens: [
       { nom: "LinkedIn", url: "https://www.linkedin.com/in/mouhammad-h-h", icone: "linkedin", logo: "assets/icons/linkedin-color.svg" },
       { nom: "GitHub", url: "https://github.com/Mouh4x", icone: "github", logo: "assets/icons/github.svg" }
