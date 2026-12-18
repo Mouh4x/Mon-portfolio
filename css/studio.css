@@ -634,3 +634,118 @@ html:has(.project-dialog[open]) {overflow:hidden}
   mask-image:var(--edges);-webkit-mask-image:var(--edges)
 }
 #skills .rail:focus-visible {mask-image:none;-webkit-mask-image:none}
+
+.jobs-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:clamp(22px,3vw,38px)}
+#experience .jobs-heading h2 {margin:0}
+.job-tabs[hidden],.job-company {display:none}
+.jobs.show-all {display:block}
+.show-all .job-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
+.show-all .job-company {display:flex;align-items:center;gap:15px;margin-bottom:24px}
+.job-company img {width:56px;height:56px;border-radius:9px;object-fit:contain}
+.job-company .wide-logo {background:white;padding:3px}
+.job-company span {flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.job-company strong {font:700 1.38rem/1.25 var(--hd)}
+.job-company small {flex-basis:100%;color:var(--tx2);font-size:.9rem}
+.job-company .job-now {display:flex;gap:7px;align-items:center;flex-basis:auto;color:#65e5b1;font-weight:600}
+.job-company .job-now::before {content:"";width:8px;height:8px;border-radius:50%;background:#12c982;box-shadow:0 0 0 4px #12c98222}
+[data-theme=light] .job-company .job-now {color:#04734e}
+.jobs.show-all .exp {padding:clamp(20px,2vw,32px);min-width:0}
+.jobs.show-all .exp h3 {font-size:clamp(1.4rem,1.95vw,1.7rem)}
+.jobs.show-all .job-facts {column-gap:clamp(18px,3vw,45px)}
+.jobs.show-all .job-intro {font-size:1rem}
+@media(max-width:900px){.show-all .job-panels{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){.jobs.show-all .exp{padding:20px 16px}.job-company img{width:48px;height:48px}.job-company strong{font-size:1.19rem}}
+/* Vue complète du parcours */
+.jobs.show-all .job-panels {
+  --axis:46px;--inset:70px;--gap:24px;--height:56px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);
+  padding-left:var(--inset);
+}
+.jobs.show-all .exp {
+  --pad:clamp(24px,2.5vw,36px);
+  position:relative;isolation:isolate;transform:none;overflow:visible;
+  padding:var(--pad);
+  --mark:calc(var(--pad) + var(--height)/2);
+  --offset:calc(var(--axis)/2 - var(--inset) - 1px);
+}
+.show-all .exp:not(:last-child)::before {
+  content:"";position:absolute;top:var(--mark);left:calc(var(--offset) - 1px);
+  width:2px;height:calc(100% + var(--gap) + 2px);
+  background:color-mix(in srgb,var(--ac) 40%,var(--ln))
+}
+.show-all .job-kind .ic {
+  position:absolute;top:var(--mark);left:var(--offset);transform:translate(-50%,-50%);
+  width:var(--axis);height:var(--axis);padding:10px;display:grid;place-items:center;
+  background:var(--surf);color:var(--ac);border:1px solid var(--ln);border-radius:50%;
+  box-shadow:0 0 0 5px var(--bg2)
+}
+.show-all .exp:has(.job-now) .job-kind .ic {
+  background:var(--ac);color:var(--on-ac);border-color:transparent;
+}
+.show-all .job-company img {width:var(--height);height:var(--height)}
+.show-all .job-company {min-height:var(--height)}
+
+/* Une colonne de lecture centrée pour le parcours déplié */
+#experience .wrap:has(.jobs.show-all) {max-width:900px}
+.jobs.show-all .exp .job-intro,.jobs.show-all .exp .pts {max-width:none}
+.jobs.show-all .exp {--pad:clamp(23px,2.6vw,32px)}
+@media(min-width:701px){
+  .jobs.show-all .exp {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-content:start}
+  .jobs.show-all .exp > * {grid-column:1/-1;min-width:0}
+  .jobs.show-all .exp > .job-company {grid-column:1;grid-row:1;margin:0;gap:14px}
+  .jobs.show-all .exp > .job-kind {grid-column:2;grid-row:1;align-self:center;padding:5px 13px;background:color-mix(in srgb,var(--ac) 9%,transparent);border-radius:10px}
+  .jobs.show-all .exp > h3 {margin:24px 0 16px}
+  .jobs.show-all .exp > .job-facts {margin-bottom:20px}
+}
+@media(max-width:600px){
+  .jobs.show-all .job-panels {--axis:32px;--inset:43px;--gap:18px;--height:43px}
+  .jobs.show-all .exp {--pad:16px}
+  .show-all .job-kind .ic {padding:6px;box-shadow:0 0 0 3px var(--bg2)}
+  .show-all .job-company {gap:10px;align-items:flex-start;margin-bottom:18px}
+  .show-all .job-company span {gap:3px 10px}
+  .show-all .job-company small {font-size:.84rem}
+  .show-all .exp .job-facts {gap:8px 16px}
+  .jobs.show-all .exp h3 {font-size:1.32rem}
+  .show-all .job-company .job-now {padding-left:4px}
+}
+
+/* Respecter les proportions des logos horizontaux dans les deux vues. */
+.jobs .job-tab img.wide-logo, .jobs.show-all .job-company img.wide-logo {
+  width:112px;height:56px;flex:none;object-fit:contain;padding:5px 6px;
+  background:#fff;border-radius:8px;
+}
+@media (min-width:861px) {
+  .jobs .job-tab:has(.wide-logo) {gap:12px;padding-inline:12px}
+  .jobs .job-tab img.wide-logo {width:100px;height:52px}
+}
+@media (max-width:550px) {
+  .jobs .job-tab img.wide-logo, .jobs.show-all .job-company img.wide-logo {
+    width:clamp(80px,25vw,100px);height:46px;padding:4px;
+  }
+  .jobs .job-company:has(.wide-logo) {flex-wrap:wrap}
+}
+
+/* Densité adaptée à la hauteur disponible sur ordinateur */
+@media (min-width:861px) {
+  .jobs .exp .job-intro:has(+ .exp-resume) {margin-bottom:9px}
+  .jobs .exp .exp-resume {gap:7px;margin-bottom:16px}
+  .jobs .exp .exp-links {margin-top:16px}
+  .jobs.show-all .exp > h3 {margin:18px 0 12px}
+  .jobs.show-all .exp > .job-facts {margin-bottom:14px}
+  .jobs.show-all .exp {--pad:clamp(21px,3vh,29px)}
+}
+@media (min-width:861px) and (max-height:820px) {
+  .jobs .exp {padding:20px}
+  .jobs.show-all .exp {--pad:20px}
+  .jobs .exp .job-facts {margin-bottom:12px}
+  .jobs .exp .job-intro,.jobs .exp .pts {line-height:1.44;margin-bottom:12px}
+  .jobs .exp .exp-resume {gap:5px}
+  .jobs .exp .exp-links {margin-top:12px}
+  .jobs .exp h3,.jobs.show-all .exp > h3 {margin:12px 0 10px;font-size:1.45rem}
+  .jobs .exp .chip {padding:4px 9px;line-height:1.4}
+}
+@media (min-width:861px) and (max-height:720px) {
+  .jobs .exp .job-facts div {display:flex;align-items:baseline;gap:8px}
+  .jobs .exp .job-intro,.jobs .exp .pts {font-size:.96rem}
+  .jobs.show-all .exp {--pad:16px;padding-inline:20px}
+}

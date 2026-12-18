@@ -37,7 +37,7 @@ window.PORTFOLIO = {
     poste: "Stage", titre: "Ingénieur développeur full stack", duree: "3 mois",
     lieu: "Agdal, Rabat, Maroc", logoCarre: true,
     periode: "Depuis novembre 2026",
-    description: "Chez Proxicom, je participe au développement d’applications web, du front-end au back-end. Sur ma mission actuelle, je conçois les interfaces avec React, je développe des API REST avec Flask et je travaille sur la modélisation des données avec PostgreSQL.",
+    description: "Chez Proxicom, je participe au développement d’applications web, du front-end au back-end. Je travaille actuellement sur une plateforme de réservation de salles en ligne. Je conçois avec React le parcours de réservation, du choix du créneau à la confirmation. Côté serveur, je développe en Python avec Flask les API REST qui vérifient les disponibilités et enregistrent les réservations dans PostgreSQL.",
     gestion: "Nous organisons le travail de l’équipe dans Jira. Chaque membre prend en charge un ticket, puis soumet son travail au responsable pour validation.",
     points: [],
     tags: ["Python", "Flask", "React", "PostgreSQL", "pytest", "Vitest", "Jira"], liens: []
@@ -45,6 +45,7 @@ window.PORTFOLIO = {
   {
     poste: "Stage de fin d’études", titre: "Automatisation des déploiements réseau",
     entreprise: "INEOS", lieu: "Casablanca, Maroc", periode: "Fév. – Juin 2026", duree: "5 mois", logo: "assets/img/ineos-cadre.png",
+    description: "Chez INEOS Tech Forward, j’ai conçu une chaîne de déploiement automatisée pour un réseau simulé réunissant des équipements de plusieurs marques. Mon projet de fin d’études visait trois objectifs :",
     points: [
       "Réduire les interventions manuelles en automatisant la préparation et l’application des réglages réseau dans un environnement simulé.",
       "Prévenir les erreurs de configuration grâce à des contrôles avant la mise en place des changements.",
@@ -57,6 +58,7 @@ window.PORTFOLIO = {
 
   /* image: optionnelle. À ajouter avec date/liens si besoin. */
   projets: [
+    {"id": "portfolio", "titre": "Mon portfolio", "type": "Projet personnel", "date": "Décembre 2026", "image": "assets/img/portfolio-accueil.svg", "alt": "Vue de la page d’accueil du portfolio en thème sombre", "apercu": "Un site personnel pour explorer mes réalisations, voir les démonstrations et parcourir mes expériences.", "resume": "J’ai conçu ce portfolio en HTML, CSS et JavaScript pour présenter chaque projet avec ses propres supports. Les visiteurs peuvent agrandir un schéma ou regarder une démonstration sans quitter la page. J’ai séparé les contenus de la mise en page pour pouvoir ajouter une réalisation sans recréer sa carte. Le site est hébergé sur Netlify et le formulaire de contact utilise Web3Forms.", "tags": ["HTML", "CSS", "JavaScript", "Web3Forms", "Netlify"], "liens": [{"texte": "Voir le site en ligne", "url": "https://mouhammad-portfolio.netlify.app/"}]},
     { id: "wan-multi-sites", titre: "Conception et déploiement d’un WAN d’entreprise multi-sites évolutif", titreCourt: "WAN d’entreprise multi-sites", apercu: "Deux sites interconnectés en toute sécurité avec des VPN, des VLAN et une architecture réseau conçue pour évoluer.", type: "Projet personnel · entreprise fictive", date: "Oct. – Nov. 2025", image: "assets/img/wan.webp", alt: "Topologie réseau Packet Tracer reliant deux sites via un routeur FAI",
       resume: "Interconnecter deux sites distants de façon sécurisée : tunnels VPN site-à-site et accès distant, flux sensibles isolés par VLAN, filtrage par ACL. Architecture hiérarchique (accès, distribution, cœur) conçue pour évoluer, avec routage OSPF, DHCP, NAT et plan d’adressage IPv4, simulée sous Packet Tracer. Extension WiFi et migration IPv6 en préparation.",
       imagesSupplementaires: [{ image: "assets/img/wan-topologie.webp", alt: "Capture complémentaire de la topologie WAN : couches cœur, distribution et accès" }],
@@ -116,13 +118,13 @@ window.PORTFOLIO = {
           "logo": "assets/icons/packet-tracer.png"
         },
         {
-          "nom": "Wireshark",
-          "logo": "assets/icons/wireshark-color.svg"
-        },
-        {
           "nom": "EVE-NG",
           "logo": "assets/icons/eve-ng.png",
           "large": true
+        },
+        {
+          "nom": "Wireshark",
+          "logo": "assets/icons/wireshark-color.svg"
         },
         {
           "nom": "Arista EOS",
@@ -166,7 +168,7 @@ window.PORTFOLIO = {
       "notions": []
     },
     {
-      "categorie": "Automatisation réseau & NetDevOps",
+      "categorie": "Automatisation & NetDevOps",
       "outils": [
         {
           "nom": "Ansible",
@@ -187,11 +189,6 @@ window.PORTFOLIO = {
         {
           "nom": "Batfish",
           "logo": "assets/icons/batfish-official.svg"
-        },
-        {
-          "nom": "pyATS",
-          "logo": "assets/icons/pyats.png",
-          "large": true
         },
         {
           "nom": "Netmiko",

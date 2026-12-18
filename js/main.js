@@ -162,6 +162,30 @@
     });
   });
   selectJob(currentJob);
+  const jobsView = $("#jobsView");
+  const tabList = $(".job-tabs", tabsHost);
+  jobPanels.forEach((panel, i) => {
+    const heading = document.createElement("div");
+    heading.className = "job-company";
+    heading.id = "job-company-" + i;
+    heading.innerHTML = jobTabs[i].innerHTML;
+    panel.prepend(heading);
+  });
+  jobsView.addEventListener("click", () => {
+    const all = tabsHost.classList.toggle("show-all");
+    const selected = jobTabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
+    jobsView.textContent = all ? "Retour à la frise" : "Tout afficher";
+    jobsView.setAttribute("aria-expanded", String(all));
+    tabList.hidden = all;
+    jobPanels.forEach((panel, i) => {
+      panel.hidden = !all && i !== selected;
+      panel.setAttribute("role", all ? "article" : "tabpanel");
+      panel.setAttribute("aria-labelledby", (all ? "job-company-" : "job-tab-") + i);
+      if (all) panel.removeAttribute("tabindex");
+      else panel.tabIndex = 0;
+    });
+  });
+
 
   /* Projets */
   const projectGrid = $("#proj");
