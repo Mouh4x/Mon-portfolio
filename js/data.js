@@ -31,8 +31,19 @@ window.PORTFOLIO = {
     { etablissement: "École Privée Al-Fath", lieu: "Iconi, Comores", diplome: "Baccalauréat Scientifique : Série C", periode: "Sept. 2018 – Oct. 2021", duree: "3 ans", logo: null, details: [] }
   ],
 
-  experience: {
-    poste: "Stage de fin d’études : automatisation des déploiements réseau",
+  experiences: [
+  {
+    entreprise: "Proxicom", logo: "assets/img/proxicom.jpg", enCours: true,
+    poste: "Stage", titre: "Ingénieur développeur full stack", duree: "3 mois",
+    lieu: "Agdal, Rabat, Maroc", logoCarre: true,
+    periode: "Depuis novembre 2026",
+    description: "Chez Proxicom, je participe au développement d’applications web, du front-end au back-end. Sur ma mission actuelle, je conçois les interfaces avec React, je développe des API REST avec Flask et je travaille sur la modélisation des données avec PostgreSQL.",
+    gestion: "Nous organisons le travail de l’équipe dans Jira. Chaque membre prend en charge un ticket, puis soumet son travail au responsable pour validation.",
+    points: [],
+    tags: ["Python", "Flask", "React", "PostgreSQL", "pytest", "Vitest", "Jira"], liens: []
+  },
+  {
+    poste: "Stage de fin d’études", titre: "Automatisation des déploiements réseau",
     entreprise: "INEOS", lieu: "Casablanca, Maroc", periode: "Fév. – Juin 2026", duree: "5 mois", logo: "assets/img/ineos-cadre.png",
     points: [
       "Réduire les interventions manuelles en automatisant la préparation et l’application des réglages réseau dans un environnement simulé.",
@@ -41,7 +52,8 @@ window.PORTFOLIO = {
     ],
     tags: ["NetBox", "Ansible", "Jinja2", "Batfish", "pyATS", "GitHub Actions", "Docker", "EVE-NG", "Python", "Cisco IOS", "Arista EOS", "FortiOS"],
     liens: [{ texte: "Rapport de PFE", url: "https://drive.google.com/file/d/1s1567Yi8aR8YdrA8OScRlr-T112JOFBR/view?usp=drive_link" }, { texte: "Présentation de soutenance", url: "https://docs.google.com/presentation/d/1iKHkl1Sadg2WzHdKL8HkdQkTR73733wX/edit?usp=drive_link&rtpof=true&sd=true" }]
-  },
+  }
+  ],
 
   /* image: optionnelle. À ajouter avec date/liens si besoin. */
   projets: [
@@ -52,12 +64,13 @@ window.PORTFOLIO = {
     { id: "securechat", titre: "SecureChat", apercu: "Une messagerie Java pour réseau local qui chiffre les échanges entre chaque client et le serveur.", type: "Projet académique · Messagerie chiffrée pour LAN", date: "Novembre 2025", image: "assets/img/securechat.webp", alt: "Deux fenêtres de l’application SecureChat et le serveur lancé dans un terminal",
       resume: "Protéger les échanges d’une messagerie en réseau local : chaque client reçoit sa propre clé AES-256, transmise sous chiffrement RSA-2048, et chaque message est chiffré en AES-GCM avec un vecteur unique. Application Java/JavaFX en sockets.",
       tags: ["Java", "JavaFX", "Sockets", "AES-GCM", "RSA"], liens: [{ texte: "Code source", url: "https://github.com/Mouh4x/SecureChat/tree/main/SecureChat" }] },
-    { id: "gestion-sdn", titre: "Automatisation et gestion centralisée du réseau via contrôleur SDN", titreCourt: "Gestion du réseau par SDN", apercu: "Un contrôleur SDN et des API REST pour centraliser la configuration et les politiques du réseau.", type: "Projet personnel", date: "Juil. – Août 2026", image: null,
-      resume: "Centraliser le provisioning et les politiques réseau au sein d’une solution SDN, orchestrée par intégration d’API REST.",
+    { id: "gestion-sdn", titre: "Découvrir les réseaux SDN", apercu: "Une étude personnelle pour comprendre comment un contrôleur centralise la gestion d’un réseau et à quoi servent ses API.",
+      type: "Étude personnelle · En préparation", image: null,
+      resume: "Je commence par étudier le rôle du contrôleur SDN et ses échanges avec les équipements. Je prévois ensuite de monter un petit lab pour observer la topologie et explorer les informations disponibles via une API.",
       tags: ["SDN", "API REST"], liens: [] },
-    { id: "extension-lte", titre: "Extension du réseau LTE sur les espaces blancs TV (TVWS)", titreCourt: "Extension LTE sur le spectre TV", apercu: "Une étude de l’utilisation des fréquences TV libres pour améliorer la couverture LTE en zone rurale.", type: "PFA · Projet académique", date: "Juil. – Sept. 2025", image: null,
+    { id: "extension-lte", titre: "Extension du réseau LTE sur les espaces blancs TV (TVWS)", titreCourt: "Extension LTE sur le spectre TV", apercu: "Une étude de l’utilisation des fréquences TV libres pour améliorer la couverture LTE en zone rurale.", type: "PFA · Projet académique", date: "Juil. – Sept. 2025", image: "assets/img/lte-soutenance.webp", alt: "Première diapositive de la soutenance sur l’extension du LTE aux espaces blancs TV",
       resume: "Réduire de 3 à 5 points de pourcentage (gain théorique) le taux de blocage d’appels d’un réseau LTE rural, grâce à deux algorithmes d’allocation dynamique des ressources radio entre les deux bandes. Étude de faisabilité d’un déploiement LTE sur le spectre TV inutilisé, pour couvrir les zones rurales à moindre coût.",
-      tags: ["LTE", "TVWS", "Allocation de ressources"], liens: [{ texte: "Présentation de soutenance", preuve: true, url: "https://docs.google.com/presentation/d/1EW1m_5LGtaQkPWWdyLrB7GxjUPWVLbcy/edit?usp=drive_link&rtpof=true&sd=true" }] },
+      tags: ["LTE", "TVWS", "Allocation de ressources"], liens: [{ texte: "Voir la présentation de soutenance", preuve: true, url: "https://docs.google.com/presentation/d/1EW1m_5LGtaQkPWWdyLrB7GxjUPWVLbcy/edit?usp=drive_link&rtpof=true&sd=true" }] },
     { id: "reaction-optimizer", titre: "ReactionOptimizer", apercu: "Une application qui compare sept modèles prédictifs pour orienter les prochains essais d’une réaction chimique.", type: "Application Streamlit", date: "Novembre 2026", image: null, video: "rpm2RIFfYZI",
       resume: "Orienter les prochains essais d’une réaction chimique quand les réactifs sont limités : l’application compare 7 modèles prédictifs par validation croisée, propose des conditions optimales sous contraintes et suggère les expériences les plus instructives. Import Excel/CSV, export Excel.",
       tags: ["Python", "Streamlit", "scikit-learn", "pandas"], liens: [{ texte: "Code source", url: "https://github.com/Mouh4x/ReactionOptimizer" }] }
@@ -87,38 +100,252 @@ window.PORTFOLIO = {
   /* Compétences : logos couleur locaux, sans filtre ni recoloration par thème.
      neutre : pictogramme descriptif, et non logo de marque. */
   competences: [
-    { categorie: "Réseaux et sécurité", outils: [
-        { nom: "Fortinet (FortiGate)", logo: "assets/icons/fortinet-color.svg" },
-        { nom: "Cisco IOS", logo: "assets/icons/cisco-color.svg" },
-        { nom: "Packet Tracer", logo: "assets/icons/packet-tracer.png" },
-        { nom: "Wireshark", logo: "assets/icons/wireshark-color.svg" },
-        { nom: "EVE-NG", logo: "assets/icons/eve-ng.png", large: true },
-        { nom: "Arista EOS", logo: "assets/icons/arista.svg", large: true } ],
-      notions: ["VPN/IPsec", "ACL", "AES-GCM", "RSA", "OSPF", "BGP", "RIP", "MPLS", "VLAN", "VTP", "STP", "IPv4/IPv6", "NAT", "DNS", "DHCP"] },
-    { categorie: "Télécommunications", presentation: "cartes", outils: [
-        { nom: "Architectures 2G à 5G", logo: "assets/icons/mobile-network.svg", neutre: true },
-        { nom: "Traitement du signal", logo: "assets/icons/signal.svg", neutre: true } ], notions: [] },
-    { categorie: "Systèmes", outils: [
-        { nom: "Linux", logo: "assets/icons/linux-color.svg" },
-        { nom: "Windows", logo: "assets/icons/windows.svg" },
-        { nom: "Administration Windows Server 2022", logo: "assets/icons/windows.svg", largeCarte: true },
-        { nom: "Active Directory", logo: "assets/icons/active-directory.svg", neutre: true } ], notions: [] },
-    { categorie: "Développement et IA", outils: [
-        { nom: "Python", logo: "assets/icons/python-color.svg" }, { nom: "Java", logo: "assets/icons/java.svg" }, { nom: "Bash", logo: "assets/icons/gnubash-color.svg" },
-        { nom: "SQL", logo: "assets/icons/sql.svg", neutre: true }, { nom: "Streamlit", logo: "assets/icons/streamlit-color.svg" }, { nom: "scikit-learn", logo: "assets/icons/scikitlearn-color.svg" },
-        { nom: "pandas", logo: "assets/icons/pandas-color.svg" }, { nom: "NumPy", logo: "assets/icons/numpy-color.svg" }, { nom: "OpenCV", logo: "assets/icons/opencv-color.svg" }, { nom: "TensorFlow", logo: "assets/icons/tensorflow-color.svg" } ], notions: [] },
-    { categorie: "Outils d'automatisation", outils: [
-        { nom: "n8n", logo: "assets/icons/n8n.svg", large: true },
-        { nom: "Ansible", logo: "assets/icons/ansible-color.svg" }, { nom: "Jinja2", logo: "assets/icons/jinja-color.svg" },
-        { nom: "NetBox", logo: "assets/icons/netbox.svg" }, { nom: "Batfish", logo: "assets/icons/batfish-official.svg" },
-        { nom: "pyATS", logo: "assets/icons/pyats.png", large: true }, { nom: "Netmiko", logo: "assets/icons/netmiko.png", large: true },
-        { nom: "NAPALM", logo: "assets/icons/napalm-official.png" }, { nom: "Git", logo: "assets/icons/git-color.svg" },
-        { nom: "GitHub", logo: "assets/icons/github.svg" }, { nom: "GitLab", logo: "assets/icons/gitlab-color.svg" },
-        { nom: "GitHub Actions", logo: "assets/icons/githubactions-color.svg" }, { nom: "Docker", logo: "assets/icons/docker-color.svg" }, { nom: "AWS (débutant)", logo: "assets/icons/aws-color.svg" } ], notions: [] },
-    { categorie: "Gestion de projet", presentation: "cartes", outils: [
-        { nom: "Méthodes agiles (Scrum)", logo: "assets/icons/agile.svg", neutre: true },
-        { nom: "Diagramme de Gantt", logo: "assets/icons/gantt.svg", neutre: true },
-        { nom: "Jira", logo: "assets/icons/jira-color.svg" } ], notions: [] }
+    {
+      "categorie": "Réseaux et cybersécurité",
+      "outils": [
+        {
+          "nom": "Fortinet (FortiGate)",
+          "logo": "assets/icons/fortinet-color.svg"
+        },
+        {
+          "nom": "Cisco IOS",
+          "logo": "assets/icons/cisco-color.svg"
+        },
+        {
+          "nom": "Packet Tracer",
+          "logo": "assets/icons/packet-tracer.png"
+        },
+        {
+          "nom": "Wireshark",
+          "logo": "assets/icons/wireshark-color.svg"
+        },
+        {
+          "nom": "EVE-NG",
+          "logo": "assets/icons/eve-ng.png",
+          "large": true
+        },
+        {
+          "nom": "Arista EOS",
+          "logo": "assets/icons/arista.svg",
+          "large": true
+        }
+      ],
+      "notions": [
+        "VPN/IPsec",
+        "ACL",
+        "AES-GCM",
+        "RSA",
+        "OSPF",
+        "BGP",
+        "RIP",
+        "MPLS",
+        "VLAN",
+        "VTP",
+        "STP",
+        "IPv4/IPv6",
+        "NAT",
+        "DNS",
+        "DHCP"
+      ]
+    },
+    {
+      "categorie": "Télécommunications",
+      "presentation": "cartes",
+      "outils": [
+        {
+          "nom": "Architectures 2G à 5G",
+          "logo": "assets/icons/mobile-network.svg",
+          "neutre": true
+        },
+        {
+          "nom": "Traitement du signal",
+          "logo": "assets/icons/signal.svg",
+          "neutre": true
+        }
+      ],
+      "notions": []
+    },
+    {
+      "categorie": "Automatisation réseau & NetDevOps",
+      "outils": [
+        {
+          "nom": "Ansible",
+          "logo": "assets/icons/ansible-color.svg"
+        },
+        {
+          "nom": "Jinja2",
+          "logo": "assets/icons/jinja-color.svg"
+        },
+        {
+          "nom": "n8n",
+          "logo": "assets/icons/n8n.svg"
+        },
+        {
+          "nom": "NetBox",
+          "logo": "assets/icons/netbox.svg"
+        },
+        {
+          "nom": "Batfish",
+          "logo": "assets/icons/batfish-official.svg"
+        },
+        {
+          "nom": "pyATS",
+          "logo": "assets/icons/pyats.png",
+          "large": true
+        },
+        {
+          "nom": "Netmiko",
+          "logo": "assets/icons/netmiko.png",
+          "large": true
+        },
+        {
+          "nom": "NAPALM",
+          "logo": "assets/icons/napalm-official.png"
+        }
+      ],
+      "notions": []
+    },
+    {
+      "categorie": "Développement full stack",
+      "outils": [
+        {
+          "nom": "HTML",
+          "logo": "assets/icons/html5.svg"
+        },
+        {
+          "nom": "CSS",
+          "logo": "assets/icons/css3.svg"
+        },
+        {
+          "nom": "JavaScript",
+          "logo": "assets/icons/javascript.svg"
+        },
+        {
+          "nom": "React",
+          "logo": "assets/icons/react.svg"
+        },
+        {
+          "nom": "Python",
+          "logo": "assets/icons/python-color.svg"
+        },
+        {
+          "nom": "Flask",
+          "logo": "assets/icons/flask.svg"
+        },
+        {
+          "nom": "Django",
+          "logo": "assets/icons/django.svg"
+        },
+        {
+          "nom": "PostgreSQL",
+          "logo": "assets/icons/postgresql.svg"
+        },
+        {
+          "nom": "Java",
+          "logo": "assets/icons/java.svg"
+        }
+      ],
+      "notions": [
+        "API REST",
+        "SQL"
+      ]
+    },
+    {
+      "categorie": "Systèmes, Cloud & DevOps",
+      "outils": [
+        {
+          "nom": "Linux",
+          "logo": "assets/icons/linux-color.svg"
+        },
+        {
+          "nom": "Docker",
+          "logo": "assets/icons/docker-color.svg"
+        },
+        {
+          "nom": "Git",
+          "logo": "assets/icons/git-color.svg"
+        },
+        {
+          "nom": "GitHub Actions",
+          "logo": "assets/icons/githubactions-color.svg"
+        },
+        {
+          "nom": "Windows",
+          "logo": "assets/icons/windows.svg"
+        },
+        {
+          "nom": "Bash",
+          "logo": "assets/icons/gnubash-color.svg"
+        },
+        {
+          "nom": "GitHub",
+          "logo": "assets/icons/github.svg"
+        },
+        {
+          "nom": "GitLab",
+          "logo": "assets/icons/gitlab-color.svg"
+        },
+        {
+          "nom": "AWS (débutant)",
+          "logo": "assets/icons/aws-color.svg"
+        }
+      ],
+      "notions": [
+        "Administration Windows Server 2022",
+        "Active Directory"
+      ]
+    },
+    {
+      "categorie": "Data & intelligence artificielle",
+      "outils": [
+        {
+          "nom": "Streamlit",
+          "logo": "assets/icons/streamlit-color.svg"
+        },
+        {
+          "nom": "scikit-learn",
+          "logo": "assets/icons/scikitlearn-color.svg"
+        },
+        {
+          "nom": "pandas",
+          "logo": "assets/icons/pandas-color.svg"
+        },
+        {
+          "nom": "NumPy",
+          "logo": "assets/icons/numpy-color.svg"
+        },
+        {
+          "nom": "OpenCV",
+          "logo": "assets/icons/opencv-color.svg"
+        },
+        {
+          "nom": "TensorFlow",
+          "logo": "assets/icons/tensorflow-color.svg"
+        }
+      ],
+      "notions": []
+    },
+    {
+      "categorie": "Gestion de projet",
+      "presentation": "cartes",
+      "outils": [
+        {
+          "nom": "Méthodes agiles (Scrum)",
+          "logo": "assets/icons/agile.svg",
+          "neutre": true
+        },
+        {
+          "nom": "Diagramme de Gantt",
+          "logo": "assets/icons/gantt.svg",
+          "neutre": true
+        },
+        {
+          "nom": "Jira",
+          "logo": "assets/icons/jira-color.svg"
+        }
+      ],
+      "notions": []
+    }
   ],
 
   interets: [

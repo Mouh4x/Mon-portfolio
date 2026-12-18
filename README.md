@@ -119,7 +119,7 @@ Chaque section du site correspond à une clé de l'objet `window.PORTFOLIO`.
 | `identite` | Accueil et navigation | `prenom`, `nomFamille`, `marque` (texte en haut à gauche), `lieu`, `titre`, `presentation`, `disponibilite`, `cv` |
 | `langues[]` | Langues parlées | `nom`, `niveau`, `drapeau` (code du fichier dans `assets/flags/`) |
 | `formations[]` | Frise chronologique, du plus récent au plus ancien | `etablissement`, `lieu`, `diplome`, `periode`, `duree`, `logo`, `details[]` |
-| `experience` | Expérience mise en avant | `poste`, `entreprise`, `lieu`, `periode`, `duree`, `logo`, `points[]`, `tags[]`, `liens[]` |
+| `experiences[]` | Sélecteur des expériences | `enCours`, `titre`, `description`, `poste`, `projet`, `logoCarre`, `entreprise`, `lieu`, `periode`, `duree`, `logo`, `points[]`, `tags[]`, `liens[]` |
 | `projets[]` | Cartes de projets | `titre`, `type`, `date`, `image`, `alt`, `resume`, `imagesSupplementaires[]`, `tags[]`, `liens[]` |
 | `certifications[]` | Certifications, du plus récent au plus ancien | `titre`, `organisme`, `date`, `validite`, `image`, `alt`, `texte`, `identifiant`, `lien`, `imagesSupplementaires[]` |
 | `competences[]` | Catégories de compétences | `categorie`, `presentation`, `outils[]`, `notions[]` |
@@ -240,3 +240,5 @@ Le code source (HTML, CSS, JavaScript) est publié sous [licence MIT](LICENSE) e
 **Mouhammad Hassani Hamadi** — Ingénieur Réseaux & Télécommunications
 
 [GitHub](https://github.com/Mouh4x) · [LinkedIn](https://www.linkedin.com/in/mouhammad-h-h)
+
+Le stage marqué `enCours: true` dans js/data.js est sélectionné au chargement. À la fin du stage, indiquer sa période et retirer ce marqueur.
