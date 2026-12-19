@@ -763,3 +763,37 @@ html:has(.project-dialog[open]) {overflow:hidden}
   .jobs .exp .job-intro,.jobs .exp .pts {font-size:.96rem}
   .jobs.show-all .exp {--pad:16px;padding-inline:20px}
 }
+
+/* Compétences : les pictogrammes sont posés sur le fond de la catégorie. */
+#skills .skill-logo {
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+}
+#skills .skill-logo.wide-logo {padding:4px}
+#skills .skill-logo img[src$="/javascript.svg"] {border-radius:5px}
+
+/* Le blanc du fichier Netmiko se fond dans le panneau. */
+#skills .skill-logo:has(img[src$="/netmiko.png"]) {mix-blend-mode:multiply}
+[data-theme=dark] #skills .skill-logo:has(img[src$="/netmiko.png"]) {
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:screen;
+}
+
+/* Contraste des emblèmes monochromes et des lettrages. */
+[data-theme=dark] #skills .skill-logo img:is([src$="/github.svg"],[src$="/flask.svg"],[src$="/arista.svg"]) {
+  filter:brightness(0) invert(.94);
+}
+[data-theme=dark] #skills .skill-logo img:is([src$="/django.svg"],[src$="/eve-ng.png"],[src$="/aws-color.svg"],[src$="/pandas-color.svg"],[src$="/gnubash-color.svg"]) {
+  filter:invert(1) hue-rotate(180deg);
+}
+[data-theme=dark] #skills .skill-logo img:is([src$="/jinja-color.svg"],[src$="/wireshark-color.svg"],[src$="/jira-color.svg"]) {
+  filter:brightness(1.45);
+}
+[data-theme=dark] #skills .skill-logo img:is([src$="/ansible-color.svg"],[src$="/linux-color.svg"],[src$="/batfish-official.svg"]) {
+  filter:drop-shadow(0 0 1px #ffffffa6);
+}
+[data-theme=light] #skills .skill-logo img:is([src$="/react.svg"],[src$="/windows.svg"],[src$="/cisco-color.svg"]) {
+  filter:brightness(.78);
+}
+[data-theme=light] #skills .skill-logo.neutral img {filter:brightness(.68)}
