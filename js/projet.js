@@ -14,14 +14,56 @@
     block.className = "project-video-proof";
     const videoId = encodeURIComponent(project.video);
     const frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + videoId;
+
     frame.title = "Démonstration de " + project.titre;
     frame.loading = "lazy";
     frame.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    block.append(frame, href("Voir sur YouTube", "https://www.youtube.com/watch?v=" + videoId));
+    frame.src = "https://www.youtube-nocookie.com/embed/" + videoId;
+    block.append(frame);
     return block;
+  }
+
+  function renderDescription(root, project) {
+    const content = root.querySelector("#projectDescription");
+    content.replaceChildren();
+    const headingTag = root.id === "projectModalContent" ? "h4" : "h3";
+
+    function addSection(title, text) {
+      if (!text || (Array.isArray(text) && !text.length)) return;
+      const section = document.createElement("div");
+      section.className = "project-detail-block";
+      const heading = document.createElement(headingTag);
+      heading.textContent = title;
+      section.append(heading);
+      if (Array.isArray(text)) {
+        const list = document.createElement("ul");
+        text.forEach((value) => {
+          const item = document.createElement("li");
+          item.textContent = value;
+          list.append(item);
+        });
+        section.append(list);
+      } else {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        section.append(paragraph);
+      }
+      content.append(section);
+    }
+
+    const fiche = project.fiche;
+    if (!fiche) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = project.resume;
+      content.append(paragraph);
+      return;
+    }
+    addSection("Contexte et objectifs", fiche.contexte);
+    addSection("Ma contribution", fiche.contribution);
+    addSection(fiche.titreApprentissages || "Compétences développées", fiche.apprentissages);
+    addSection(fiche.titreBilan || "Résultats et livrables", fiche.bilan);
   }
 
   function render(root, project) {
@@ -29,7 +71,7 @@
     byId("projectTitle").textContent = project.titre;
     byId("projectMeta").textContent = [project.type, project.date].filter(Boolean).join(" · ");
     byId("projectSummary").textContent = project.apercu || project.resume;
-    byId("projectDescription").textContent = project.resume;
+    renderDescription(root, project);
     byId("projectDetails").hidden = false;
 
     const tags = byId("projectTags");
@@ -41,6 +83,8 @@
       tags.append(item);
     });
     tags.hidden = !tags.children.length;
+    const stackSection = root.querySelector(".project-info-stack");
+    if (stackSection) stackSection.hidden = tags.hidden;
 
     const media = byId("projectMedia");
     media.replaceChildren();
@@ -81,6 +125,12 @@
       byId("projectLinks").append(row);
     });
     byId("projectEvidence").hidden = !media.children.length;
+    // Le titre du panneau reflète les supports réellement disponibles.
+    if (root.id === "projectModalContent") {
+      byId("evidenceTitle").textContent = images.length && project.video
+        ? "Captures et démonstration" : images.length
+          ? "Captures du projet" : project.video ? "Démonstration" : "Documents du projet";
+    }
   }
 
   window.ProjectView = { render, videoPlayer };

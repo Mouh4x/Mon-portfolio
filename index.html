@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mouhammad Hassani Hamadi — Ingénieur Réseaux & Télécommunications</title>
 <meta name="description" content="Portfolio de Mouhammad Hassani Hamadi, ingénieur réseaux et télécommunications : formations, expérience, projets, certifications et compétences.">
-<meta name="theme-color" content="#f4f6fb">
+<meta name="theme-color" content="#e4e9f0">
 <link rel="canonical" href="https://mouhammad-portfolio.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mouhammad Hassani Hamadi">
@@ -51,7 +51,7 @@
   <div class="wrap hero-in">
     <div class="hero-txt">
       <div class="hero-identity">
-        <p class="hero-introduction type-line"><span>Je suis,</span></p>
+        <p class="hero-introduction type-line"><span>Je m’appelle,</span></p>
         <h1 class="name type-line" id="heroName"><span></span></h1>
       </div>
       <p class="role type-line" id="role"><span></span></p>
@@ -115,7 +115,6 @@
       <address class="contact-details">
         <ul>
           <li><i class="ic" data-ui="mail" aria-hidden="true"></i><a id="mailLink" href="#"></a></li>
-          <li><i class="ic" data-ui="phone" aria-hidden="true"></i><a id="phoneLink" href="#"></a></li>
           <li><i class="ic" data-ui="map-pin" aria-hidden="true"></i><span id="postalAddress"></span></li>
         </ul>
       </address>
@@ -126,7 +125,7 @@
       <label>Nom<input name="name" autocomplete="name" maxlength="150" required aria-describedby="status"></label>
       <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="status"></label>
       <label>Sujet<input name="subject" maxlength="200" required aria-describedby="status"></label>
-      <label>Message<textarea name="message" rows="5" maxlength="10000" required aria-describedby="status"></textarea></label>
+      <label>Message<textarea name="message" rows="3" maxlength="10000" required aria-describedby="status"></textarea></label>
       <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn primary" type="submit"><i class="ic" data-ui="send"></i>Envoyer</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -166,45 +165,66 @@
 </footer>
 
 <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectTitle">
-  <div class="project-dialog-bar">
-    <form method="dialog">
-      <button class="icon-btn" type="submit" aria-label="Fermer le projet" autofocus><i class="ic" data-ui="x" aria-hidden="true"></i></button>
-    </form>
-  </div>
   <article class="project-dialog-content" id="projectModalContent">
-    <header class="project-page-head">
-      <p class="project-meta" id="projectMeta"></p>
-      <h2 id="projectTitle"></h2>
-      <p id="projectSummary"></p>
-      <ul class="chips" id="projectTags" aria-label="Technologies" hidden></ul>
+    <header class="project-dialog-header">
+      <div>
+        <p class="project-meta" id="projectMeta"></p>
+        <h2 id="projectTitle"></h2>
+      </div>
+      <form method="dialog">
+        <button class="icon-btn project-close" type="submit" aria-label="Fermer le projet" autofocus><i class="ic" data-ui="x" aria-hidden="true"></i></button>
+      </form>
     </header>
-    <section class="project-page-section" id="projectEvidence" aria-labelledby="evidenceTitle" hidden>
-      <h3 id="evidenceTitle">Captures et démonstration</h3>
-      <div id="projectMedia"></div>
-    </section>
-    <section class="project-page-section project-page-copy" id="projectDetails" aria-labelledby="detailsTitle" hidden>
-      <h3 id="detailsTitle">Présentation</h3>
-      <p id="projectDescription"></p>
-      <ul class="project-page-links" id="projectLinks"></ul>
-    </section>
+    <div class="project-dialog-body">
+      <section class="project-dialog-media" id="projectEvidence" aria-labelledby="evidenceTitle" hidden>
+        <h3 id="evidenceTitle">Captures et démonstration</h3>
+        <div id="projectMedia"></div>
+      </section>
+      <div class="project-dialog-info">
+        <section class="project-info-section" aria-labelledby="projectOverviewTitle">
+          <h3 id="projectOverviewTitle">Aperçu</h3>
+          <p id="projectSummary"></p>
+        </section>
+        <section class="project-info-section project-info-stack" aria-labelledby="projectStackTitle">
+          <h3 id="projectStackTitle">Technologies</h3>
+          <ul class="project-stack-list" id="projectTags" aria-label="Technologies" hidden></ul>
+        </section>
+        <section class="project-info-section" id="projectDetails" aria-labelledby="detailsTitle" hidden>
+          <h3 id="detailsTitle">Démarche et résultats</h3>
+          <div class="project-detail-content" id="projectDescription"></div>
+          <ul class="project-page-links" id="projectLinks"></ul>
+        </section>
+      </div>
+    </div>
   </article>
 </dialog>
 
-<dialog id="lb" class="cert-viewer" aria-labelledby="lbtitle" aria-describedby="lbcaption">
+<dialog id="lb" class="cert-viewer" aria-labelledby="lbtitle" aria-describedby="lb-description">
   <div class="lb-toolbar"><h3 id="lbtitle"></h3><button class="icon-btn" id="lbx" type="button" aria-label="Fermer la visionneuse" autofocus><i class="ic" data-ui="x"></i></button></div>
-  <div class="lb-stage"><img id="lbi" alt=""></div>
-  <div class="lb-controls">
-    <button class="icon-btn" id="lbprev" type="button" aria-label="Image précédente"><i class="ic" data-ui="chevron-left"></i></button>
-    <span id="lbcount" role="status" aria-live="polite" aria-atomic="true"></span>
-    <button class="icon-btn" id="lbnext" type="button" aria-label="Image suivante"><i class="ic" data-ui="chevron-right"></i></button>
+  <div class="lb-layout">
+    <div class="lb-visual">
+      <div class="lb-stage"><img id="lbi" alt=""></div>
+      <div class="lb-controls" id="lbcontrols">
+        <button class="icon-btn" id="lbprev" type="button" aria-label="Image précédente"><i class="ic" data-ui="chevron-left"></i></button>
+        <span id="lbcount" role="status" aria-live="polite" aria-atomic="true"></span>
+        <button class="icon-btn" id="lbnext" type="button" aria-label="Image suivante"><i class="ic" data-ui="chevron-right"></i></button>
+      </div>
+      <p id="lbcaption" class="sr"></p>
+    </div>
+    <div class="lb-details">
+      <p class="lb-issuer" id="lb-issuer"></p>
+      <ul class="lb-meta"><li id="lb-date"></li><li id="lb-validity" hidden></li></ul>
+      <p id="lb-description"></p>
+      <p class="cert-id" id="lb-id" hidden></p>
+      <div id="lb-link" hidden></div>
+    </div>
   </div>
-  <p id="lbcaption" class="sr"></p>
 </dialog>
 
 <noscript><p class="noscript-msg">Ce portfolio nécessite JavaScript pour afficher son contenu.</p></noscript>
-<script src="js/icons.js"></script>
-<script src="js/data.js"></script>
-<script src="js/projet.js"></script>
-<script src="js/main.js"></script>
+<script defer src="js/icons.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/projet.js"></script>
+<script defer src="js/main.js"></script>
 </body>
 </html>

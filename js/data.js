@@ -58,23 +58,89 @@ window.PORTFOLIO = {
 
   /* image: optionnelle. À ajouter avec date/liens si besoin. */
   projets: [
-    {"id": "portfolio", "titre": "Mon portfolio", "type": "Projet personnel", "date": "Décembre 2026", "image": "assets/img/portfolio-accueil.svg", "alt": "Vue de la page d’accueil du portfolio en thème sombre", "apercu": "Un site personnel pour explorer mes réalisations, voir les démonstrations et parcourir mes expériences.", "resume": "J’ai conçu ce portfolio en HTML, CSS et JavaScript pour présenter chaque projet avec ses propres supports. Les visiteurs peuvent agrandir un schéma ou regarder une démonstration sans quitter la page. J’ai séparé les contenus de la mise en page pour pouvoir ajouter une réalisation sans recréer sa carte. Le site est hébergé sur Netlify.", "tags": ["HTML", "CSS", "JavaScript", "Netlify"], "liens": [{"texte": "Voir le site en ligne", "url": "https://mouhammad-portfolio.netlify.app/"}]},
-    { id: "wan-multi-sites", titre: "Conception et déploiement d’un WAN d’entreprise multi-sites évolutif", titreCourt: "WAN d’entreprise multi-sites", apercu: "Deux sites interconnectés en toute sécurité avec des VPN, des VLAN et une architecture réseau conçue pour évoluer.", type: "Projet personnel · entreprise fictive", date: "Oct. – Nov. 2025", image: "assets/img/wan.webp", alt: "Topologie réseau Packet Tracer reliant deux sites via un routeur FAI",
+    { id: "portfolio", titre: "Mon portfolio", type: "Projet personnel", date: "Décembre 2026",
+      image: "assets/img/portfolio-accueil.svg", alt: "Vue de la page d’accueil du portfolio en thème sombre",
+      apercu: "Site web statique sans framework, avec un contenu centralisé, des fiches de projets interactives et un formulaire de contact intégré.",
+      resume: "Portfolio développé en HTML, CSS et JavaScript natif, déployé sur Netlify et conçu pour évoluer sans étape de compilation.",
+      fiche: {
+        contexte: "Présenter mon parcours d’ingénieur en télécommunications et réseaux sous une forme plus interactive qu’un CV, tout en disposant d’un site autonome dont le contenu peut évoluer sans refonte de son interface.",
+        contribution: [
+          "Architecture statique en HTML, CSS et JavaScript natif : les données sont centralisées dans un fichier JavaScript et les sections sont générées dynamiquement à partir de ce contenu.",
+          "Conception d’une interface responsive avec thèmes clair et sombre persistants, fiches de projets, visionneuses de captures et lecteur vidéo intégré.",
+          "Intégration de Netlify Forms avec validation des champs, protection anti-spam par honeypot et gestion des erreurs d’envoi.",
+          "Optimisation du chargement par des images locales, des polices auto-hébergées et le chargement différé des médias ; configuration du cache et des en-têtes de sécurité HTTP."
+        ],
+        apprentissages: "Développement front-end sans framework, organisation du code et des données, adaptation des interfaces aux différents écrans et mise en ligne d’un site statique.",
+        bilan: "Un site accessible en ligne sur Netlify, maintenable à partir d’un fichier de données unique et déployable sans compilation. Les fiches et les supports rendent les réalisations techniques consultables directement depuis le portfolio."
+      },
+      tags: ["HTML", "CSS", "JavaScript", "Netlify"], liens: [{ texte: "Voir le site en ligne", url: "https://mouhammad-portfolio.netlify.app/" }] },
+    { id: "wan-multi-sites", titre: "Conception et déploiement d’un WAN d’entreprise multi-sites évolutif", titreCourt: "WAN d’entreprise multi-sites", apercu: "Conception d’un réseau d’entreprise reliant deux sites distants, avec segmentation des services, routage dynamique et accès sécurisés, sous Packet Tracer.", type: "Projet personnel · entreprise fictive", date: "Oct. – Nov. 2025", image: "assets/img/wan.webp", alt: "Topologie réseau Packet Tracer reliant deux sites via un routeur FAI",
       resume: "Interconnecter deux sites distants de façon sécurisée : tunnels VPN site-à-site et accès distant, flux sensibles isolés par VLAN, filtrage par ACL. Architecture hiérarchique (accès, distribution, cœur) conçue pour évoluer, avec routage OSPF, DHCP, NAT et plan d’adressage IPv4, simulée sous Packet Tracer. Extension WiFi et migration IPv6 en préparation.",
       imagesSupplementaires: [{ image: "assets/img/wan-topologie.webp", alt: "Capture complémentaire de la topologie WAN : couches cœur, distribution et accès" }],
+      fiche: {
+        contexte: "Dans le cadre d’un scénario d’entreprise fictive, j’ai étudié l’interconnexion de deux sites distants. L’objectif était de structurer un WAN capable de prendre en charge plusieurs services internes tout en limitant les accès non autorisés et en anticipant l’évolution du réseau.",
+        contribution: [
+          "Conception d’une architecture hiérarchique accès, distribution et cœur, et élaboration du plan d’adressage IPv4.",
+          "Configuration de la segmentation par VLAN, du routage dynamique OSPF et des services DHCP et NAT.",
+          "Mise en place de tunnels VPN site-à-site et d’accès distant, avec des ACL pour contrôler les flux entre les réseaux."
+        ],
+        apprentissages: "J’ai approfondi la conception des infrastructures multi-sites, l’articulation entre routage, segmentation et sécurité, ainsi que la traduction d’un besoin d’entreprise en configuration réseau.",
+        bilan: "Le livrable est une architecture simulée sous Cisco Packet Tracer. Les deux captures présentent la topologie WAN et l’organisation des couches du réseau. L’extension Wi-Fi et la migration vers IPv6 restent des pistes d’évolution."
+      },
       tags: ["Packet Tracer", "OSPF", "VPN", "VLAN", "ACL", "NAT"], liens: [] },
-    { id: "securechat", titre: "SecureChat", apercu: "Une messagerie Java pour réseau local qui chiffre les échanges entre chaque client et le serveur.", type: "Projet académique · Messagerie chiffrée pour LAN", date: "Novembre 2025", image: "assets/img/securechat.webp", alt: "Deux fenêtres de l’application SecureChat et le serveur lancé dans un terminal",
+    { id: "securechat", titre: "SecureChat", apercu: "Développement d’une messagerie locale en Java intégrant une transmission de clés protégée par RSA et un chiffrement authentifié des messages avec AES-GCM.", type: "Projet académique · Messagerie chiffrée pour LAN", date: "Novembre 2025", image: "assets/img/securechat.webp", alt: "Deux fenêtres de l’application SecureChat et le serveur lancé dans un terminal",
       resume: "Protéger les échanges d’une messagerie en réseau local : chaque client reçoit sa propre clé AES-256, transmise sous chiffrement RSA-2048, et chaque message est chiffré en AES-GCM avec un vecteur unique. Application Java/JavaFX en sockets.",
+      fiche: {
+        contexte: "Ce projet académique porte sur la confidentialité des communications au sein d’un réseau local. Il consiste à associer une application de messagerie client-serveur à des mécanismes cryptographiques protégeant les échanges entre chaque client et le serveur.",
+        contribution: [
+          "Développement de la communication client-serveur à l’aide de sockets Java et réalisation de l’interface graphique avec JavaFX.",
+          "Intégration d’une clé AES-256 propre à chaque client, transmise sous chiffrement RSA-2048.",
+          "Utilisation d’AES-GCM pour chiffrer et authentifier les messages, avec un vecteur d’initialisation unique pour chaque message."
+        ],
+        apprentissages: "J’ai approfondi la programmation réseau, le rôle complémentaire de la cryptographie symétrique et asymétrique, ainsi que l’importance de la gestion des clés et des vecteurs d’initialisation.",
+        bilan: "Le projet aboutit à une application de messagerie client-serveur. La capture présente les deux clients et le serveur en exécution ; le dépôt GitHub permet d’examiner l’implémentation. Le périmètre de la protection est celui des communications client-serveur."
+      },
       tags: ["Java", "JavaFX", "Sockets", "AES-GCM", "RSA"], liens: [{ texte: "Code source", url: "https://github.com/Mouh4x/SecureChat/tree/main/SecureChat" }] },
-    { id: "gestion-sdn", titre: "Découvrir les réseaux SDN", apercu: "Une étude personnelle pour comprendre comment un contrôleur centralise la gestion d’un réseau et à quoi servent ses API.",
+    { id: "gestion-sdn", titre: "Découvrir les réseaux SDN", apercu: "Étude en cours de la gestion centralisée des réseaux par un contrôleur SDN et de l’exploitation de ses API.",
       type: "Étude personnelle · En préparation", image: null,
       resume: "Je commence par étudier le rôle du contrôleur SDN et ses échanges avec les équipements. Je prévois ensuite de monter un petit lab pour observer la topologie et explorer les informations disponibles via une API.",
+      fiche: {
+        contexte: "Cette étude personnelle prolonge mon intérêt pour l’automatisation réseau. Je cherche à comprendre comment une architecture SDN sépare les fonctions de contrôle et de transfert, et comment elle facilite la gestion d’un réseau.",
+        contribution: [
+          "Étude du rôle du contrôleur SDN et de ses interactions avec les équipements réseau.",
+          "Préparation d’un laboratoire pour observer la topologie et interroger les informations exposées par une API."
+        ],
+        titreApprentissages: "Axes d’apprentissage",
+        apprentissages: "Comprendre la programmabilité des infrastructures, la centralisation du contrôle et l’utilisation des API REST dans l’administration réseau.",
+        titreBilan: "État d’avancement",
+        bilan: "L’étude est encore en préparation. Le laboratoire et ses expérimentations constituent la prochaine étape ; aucun résultat technique n’est présenté à ce stade."
+      },
       tags: ["SDN", "API REST"], liens: [] },
-    { id: "extension-lte", titre: "Extension du réseau LTE sur les espaces blancs TV (TVWS)", titreCourt: "Extension LTE sur le spectre TV", apercu: "Une étude de l’utilisation des fréquences TV libres pour améliorer la couverture LTE en zone rurale.", type: "PFA · Projet académique", date: "Juil. – Sept. 2025", image: "assets/img/lte-soutenance.webp", alt: "Première diapositive de la soutenance sur l’extension du LTE aux espaces blancs TV",
+    { id: "extension-lte", titre: "Extension du réseau LTE sur les espaces blancs TV (TVWS)", titreCourt: "Extension LTE sur le spectre TV", apercu: "Étude de faisabilité de l’extension du LTE aux fréquences TV inutilisées et de l’allocation dynamique des ressources radio en zone rurale.", type: "PFA · Projet académique", date: "Juil. – Sept. 2025", image: "assets/img/lte-soutenance.webp", alt: "Première diapositive de la soutenance sur l’extension du LTE aux espaces blancs TV",
       resume: "Réduire de 3 à 5 points de pourcentage (gain théorique) le taux de blocage d’appels d’un réseau LTE rural, grâce à deux algorithmes d’allocation dynamique des ressources radio entre les deux bandes. Étude de faisabilité d’un déploiement LTE sur le spectre TV inutilisé, pour couvrir les zones rurales à moindre coût.",
+      fiche: {
+        contexte: "Dans le cadre de mon projet de fin d’année, j’ai étudié une piste d’amélioration de la couverture et de la disponibilité des services LTE en zone rurale, en exploitant les espaces blancs de télévision (TVWS), c’est-à-dire des fréquences TV localement inutilisées.",
+        contribution: [
+          "Étude de la faisabilité d’une extension du LTE au spectre TV disponible, comme alternative pour améliorer la couverture rurale.",
+          "Analyse de deux algorithmes d’allocation dynamique des ressources radio entre les bandes LTE et TVWS.",
+          "Examen du taux de blocage des appels comme indicateur de l’amélioration attendue de l’accès au réseau et présentation des conclusions en soutenance."
+        ],
+        apprentissages: "Ce travail m’a permis d’approfondir la gestion du spectre radio, l’allocation des ressources LTE et l’interprétation d’indicateurs de performance dans un contexte de couverture rurale.",
+        bilan: "L’étude fait ressortir une réduction théorique de 3 à 5 points de pourcentage du taux de blocage des appels. Ce gain est estimé dans le cadre de l’étude. La présentation de soutenance est disponible pour consulter la démarche."
+      },
       tags: ["LTE", "TVWS", "Allocation de ressources"], liens: [{ texte: "Voir la présentation de soutenance", preuve: true, url: "https://docs.google.com/presentation/d/1EW1m_5LGtaQkPWWdyLrB7GxjUPWVLbcy/edit?usp=drive_link&rtpof=true&sd=true" }] },
-    { id: "reaction-optimizer", titre: "ReactionOptimizer", apercu: "Une application qui compare sept modèles prédictifs pour orienter les prochains essais d’une réaction chimique.", type: "Application Streamlit", date: "Novembre 2026", image: null, video: "rpm2RIFfYZI",
+    { id: "reaction-optimizer", titre: "ReactionOptimizer", apercu: "Développement d’une application d’aide à la décision qui compare sept modèles prédictifs pour orienter des essais chimiques sous contraintes.", type: "Application Streamlit", date: "Novembre 2026", image: null, video: "rpm2RIFfYZI",
       resume: "Orienter les prochains essais d’une réaction chimique quand les réactifs sont limités : l’application compare 7 modèles prédictifs par validation croisée, propose des conditions optimales sous contraintes et suggère les expériences les plus instructives. Import Excel/CSV, export Excel.",
+      fiche: {
+        contexte: "Lorsque les réactifs disponibles sont limités, chaque expérience compte. L’objectif de ReactionOptimizer est d’exploiter les données d’essais existantes pour aider à choisir les prochaines conditions expérimentales et à mieux utiliser les ressources disponibles.",
+        contribution: [
+          "Développement d’une application Python avec Streamlit, intégrant l’import de données Excel ou CSV et l’export des résultats au format Excel.",
+          "Comparaison de sept modèles prédictifs à l’aide de la validation croisée, avec scikit-learn et pandas.",
+          "Intégration d’une recherche de conditions optimales sous contraintes et de suggestions d’expériences susceptibles d’apporter de nouvelles informations."
+        ],
+        apprentissages: "J’ai travaillé sur la préparation des données, l’évaluation comparative de modèles de machine learning et leur intégration dans une application d’aide à la décision accessible à l’utilisateur.",
+        bilan: "L’application réunit la comparaison des modèles, les recommandations de conditions et la suggestion de nouveaux essais. La démonstration vidéo et le dépôt GitHub permettent d’en découvrir le fonctionnement. Les recommandations doivent ensuite être confirmées par des essais expérimentaux."
+      },
       tags: ["Python", "Streamlit", "scikit-learn", "pandas"], liens: [{ texte: "Code source", url: "https://github.com/Mouh4x/ReactionOptimizer" }] }
   ],
 
@@ -354,7 +420,6 @@ window.PORTFOLIO = {
   contact: {
     invitation: "Une question, une opportunité ou un projet ? Échangeons.",
     email: "h.hamadimouhammad@gmail.com",
-    telephone: "+212 674 887 425",
     adresse: "Casablanca, Maroc", /* Seule localisation figurant dans le CV : aucune rue inventée. */
     liens: [
       { nom: "LinkedIn", url: "https://www.linkedin.com/in/mouhammad-h-h", icone: "linkedin", logo: "assets/icons/linkedin-color.svg" },

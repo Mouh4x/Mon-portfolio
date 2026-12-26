@@ -241,8 +241,6 @@ dialog img{max-height:88vh;width:auto;max-width:100%;border-radius:12px;backgrou
 @media(max-width:620px){.langs{padding:0;gap:12px}.langs li{padding:16px 12px;gap:10px}.langs img{width:26px;height:26px}.footer-in{grid-template-columns:1fr;gap:20px}.footer-in>small{grid-column:1}.contact .form .btn{width:100%;justify-content:center}}
 @media(max-width:360px){.langs{grid-template-columns:1fr}.name{font-size:2.2rem}}
 
-/* Marques des liens sociaux : couleurs fixes, fond clair dans les deux thèmes. */
-.social a{background:#fff}.social a img{width:24px;height:24px;object-fit:contain;filter:none}
 .linked-interest .ic{color:#81b64c}
 
 .noscript-msg{padding:2rem;text-align:center}

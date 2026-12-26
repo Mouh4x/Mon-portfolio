@@ -124,7 +124,7 @@ Chaque section du site correspond à une clé de l'objet `window.PORTFOLIO`.
 | `certifications[]` | Certifications, du plus récent au plus ancien | `titre`, `organisme`, `date`, `validite`, `image`, `alt`, `texte`, `identifiant`, `lien`, `imagesSupplementaires[]` |
 | `competences[]` | Catégories de compétences | `categorie`, `presentation`, `outils[]`, `notions[]` |
 | `interets[]` | Centres d'intérêt | `nom`, `icone`, `utilisateur`, `url` |
-| `contact` | Coordonnées et formulaire | `invitation`, `email`, `telephone`, `adresse`, `liens[]` |
+| `contact` | Coordonnées et formulaire | `invitation`, `email`, `adresse`, `liens[]` |
 
 **Exemple : ajouter un projet**
 
